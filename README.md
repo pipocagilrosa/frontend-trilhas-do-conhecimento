@@ -71,6 +71,10 @@ src/
 │   │   ├── http/
 │   │   │   ├── request.service.ts       # Generic HTTP helper
 │   │   │   └── auth.interceptor.ts       # HTTP interceptor for headers
+│   │   │
+│   │   ├── resolve/
+│   │   │   ├── career-detail.resolve.ts
+│   │   │   └── career-overview.resolve.ts
 │   │
 │   ├── student-area/
 │   │   ├── pages/
@@ -96,6 +100,10 @@ src/
 │   ├── login/
 │   │   ├── login.component.ts
 │   │   └── login.module.ts
+│   │
+│   ├── models/
+│   │   ├── career.model.ts
+│   │   └── course.model.ts
 │   │
 │   ├── register/
 │   │   ├── register.component.ts

@@ -3,19 +3,19 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
     {
         path: '',
-        loadChildren: () => import('./home/home.routes').then(m => m.homeRoutes)
+        loadChildren: () => import('./home/home.module').then(m => m.HomeModule)
       },
       {
         path: 'login',
-        loadChildren: () => import('./login/login.routes').then(m => m.loginRoutes)
+        loadChildren: () => import('./login/login.module').then(m => m.LoginModule)
       },
       {
         path: 'register',
-        loadChildren: () => import('./register/register.routes').then(m => m.registerRoutes)
+        loadChildren: () => import('./register/register.module').then(m => m.RegisterModule)
       },
       {
         path: 'student',
-        loadChildren: () => import('./student-area/student-area.routes').then(m => m.studentAreaRoutes)
+        loadChildren: () => import('./student-area/student-area.module').then(m => m.StudentAreaModule)
       },
       {
         path: '**',

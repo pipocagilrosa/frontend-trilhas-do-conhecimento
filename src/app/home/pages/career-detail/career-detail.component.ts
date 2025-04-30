@@ -14,8 +14,6 @@ export class CareerDetailComponent {
   career?: Career
 
   constructor(
-    private router: Router,
-    private request: RequestService,
     private activatedRoute: ActivatedRoute
   ) {
       this.career = new Career()

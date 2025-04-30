@@ -14,7 +14,6 @@ export class CareerOverviewComponent {
   careerList: Array<Career> = []
 
   constructor(
-      private request: RequestService,
       private router: Router,
       private activatedRoute: ActivatedRoute
     ) {
@@ -22,9 +21,7 @@ export class CareerOverviewComponent {
 
   ngOnInit(): void {
     this.activatedRoute.data.subscribe(({ careers }) => {
-      console.log(careers)
       this.careerList = careers
-      console.log(this.careerList)
     })
   }
 
