@@ -40,4 +40,5 @@ export class RequestService {
     return this.http.put<T>(`${this.url}user/${id}/${path}`, param, { headers: this.setAuthorization(auth) })
   }
 
+
 }

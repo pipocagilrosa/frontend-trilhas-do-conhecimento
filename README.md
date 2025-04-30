@@ -69,7 +69,7 @@ src/
 │   │   │   └── auth.guard.ts
 │   │   │
 │   │   ├── http/
-│   │   │   ├── requests.service.ts       # Generic HTTP helper
+│   │   │   ├── request.service.ts       # Generic HTTP helper
 │   │   │   └── auth.interceptor.ts       # HTTP interceptor for headers
 │   │
 │   ├── student-area/
@@ -89,8 +89,8 @@ src/
 │   │
 │   ├── home/
 │   │   ├── pages/
-│   │   │   ├── welcome.component.ts
-│   │   │   └── about.component.ts
+│   │   │   ├── career-overview.component.ts
+│   │   │   └── career-detail.component.ts
 │   │   └── home.module.ts
 │   │
 │   ├── login/
