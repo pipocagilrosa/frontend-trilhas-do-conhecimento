@@ -1,4 +1,4 @@
-import { Course } from "./course.module"
+import { Course } from "./course.model"
 
 export class Career {
     id?: string

@@ -26,6 +26,6 @@ export class CareerOverviewComponent {
   }
 
   goToComponent(career: Career) {    
-    this.router.navigate([`/knowledge-trail/${career.id}`])
+    this.router.navigate([`/career/${career.id}`])
   }
 }

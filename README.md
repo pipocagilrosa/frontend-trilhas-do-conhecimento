@@ -65,32 +65,41 @@ src/
 ├── app/
 │   ├── core/                          # Core services & interceptors
 │   │   ├── auth/
-│   │   │   ├── auth.service.ts
-│   │   │   └── auth.guard.ts
+│   │   │   ├── auth.service.ts *
+│   │   │   └── auth.guard.ts *
 │   │   │
 │   │   ├── http/
 │   │   │   ├── request.service.ts       # Generic HTTP helper
-│   │   │   └── auth.interceptor.ts       # HTTP interceptor for headers
+│   │   │   └── http.interceptor.ts *      # HTTP interceptor
 │   │   │
-│   │   ├── resolve/
-│   │   │   ├── career-detail.resolve.ts
-│   │   │   └── career-overview.resolve.ts
+│   │   └── resolve/
+│   │       ├── career-detail.resolve.ts 
+│   │       └── career-overview.resolve.ts 
 │   │
 │   ├── student-area/
 │   │   ├── pages/
-│   │   │   ├── dashboard.component.ts
-│   │   │   └── profile.component.ts
+│   │   │   ├── dashboard.component.ts *
+│   │   │   └── profile.component.ts *
+│   │   │
 │   │   ├── student-area.module.ts
 │   │   └── student.service.ts           # Student-specific logic
 │   │
-│   ├── shared/                          
-│   │   ├── components/
-│   │   │   ├── header/
-│   │   │   │   └── header.component.ts  # Standalone
-│   │   │   └── footer/
-│   │   │       └── footer.component.ts  # Standalone
-│   │   └── shared.module.ts             # Optional
-│   │
+│   ├── shared/
+|   |   ├── services/
+|   |   │   └── shared.service.ts 
+|   |   |
+│   │   └── components/
+│   │       ├── header/
+│   │       │   └── header.component.ts *  # Standalone
+│   │       |
+│   │       ├── footer/
+│   │       |   └── footer.component.ts * # Standalone
+│   │       |
+│   │       └── dialogs/
+│   │           ├── animation-dialog.component.ts
+│   │           ├── changes-dialog.component.ts
+│   │           └── confirm-dialog.component.ts
+|   |
 │   ├── home/
 │   │   ├── pages/
 │   │   │   ├── career-overview.component.ts
@@ -98,7 +107,8 @@ src/
 │   │   └── home.module.ts
 │   │
 │   ├── login/
-│   │   ├── login.component.ts
+│   │   ├── pages/
+│   │   │   └── login.component.ts
 │   │   └── login.module.ts
 │   │
 │   ├── models/
@@ -106,7 +116,8 @@ src/
 │   │   └── course.model.ts
 │   │
 │   ├── register/
-│   │   ├── register.component.ts
+│   │   ├── pages/
+│   │   │   └── register.component.ts
 │   │   └── register.module.ts
 │   │
 │   ├── app.routes.ts                   # Central route definitions

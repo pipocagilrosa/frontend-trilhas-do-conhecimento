@@ -13,7 +13,7 @@ export const homeRoutes: Routes = [
     }
   },
   {
-    path: 'career/:id',
+    path: 'career/:careerId',
     component: CareerDetailComponent,
     resolve: {
       career: CareerDetailResolver

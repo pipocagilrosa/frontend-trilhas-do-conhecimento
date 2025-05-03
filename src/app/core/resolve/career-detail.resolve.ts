@@ -10,7 +10,7 @@ export class CareerDetailResolver implements Resolve<Career> {
   constructor(private requestService: RequestService) {}
 
   resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Career | Observable<Career> | Promise<Career> {
-    const id = route.paramMap.get('career')
+    const id = route.paramMap.get('careerId')
     const path = `career-tracks/${id}/categories`
     return this.requestService.get<Career>(false, path)
   }
