@@ -1,12 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 
 :root {
-    --primary: #372149;
-    --primary-dark: #51405F;
-    --primary-light: #D9B7F4;
-    --secondary: #FDDC5C;
-    --secondary-dark: #D9BF5B;
-    --secondary-light: #F4E197;
+    --primary: #FFCF52;
     --success: #28A745;
     --danger: #DC3545;
     --warning: #C85A53;
