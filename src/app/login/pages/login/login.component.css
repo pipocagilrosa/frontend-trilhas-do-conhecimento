@@ -27,6 +27,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 60%;
 }
 
 .center-content > h2, p {
@@ -63,6 +64,7 @@
 }
 
 .subtitle-1 {
+    margin-bottom: 15px;
     font-weight: 500;
     font-size: 24px;
 }
@@ -70,6 +72,7 @@
 .user-data {
     display: flex;
     flex-direction: column;
+    width: 100%;
 }
 
 .mat-form-field {
@@ -87,7 +90,6 @@
 .mat-button {
     margin: auto;
     width: 100%;
-    max-width: 343px;
     height: 51px;
     margin-top: 20px;
 }
@@ -109,19 +111,55 @@
     margin-right: 20px;
 }
 
-.mat-input {
-    margin-left: 15px;
+label {
+    margin-top: 15px;
+    color: var(--gray-800);
+    font-weight: 500;
+}
+
+.password-container { 
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.icon-button {
+    position: absolute;
+    right: 30px;
+    height: 100%;
+    top: 3px;
+}
+
+.input {
+    margin: 3px;
+    height: 47px;
+    border: solid 1.5px white;
+    border-radius: 10px;
+    padding: 0;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+.input:hover {
+    border: solid 1.5px #D9B7F4;
+}
+
+.input:focus {
+    outline: none;
+    border: solid 1.5px #51405F;
+}
+
+input.ng-invalid {
+    border: solid 1.5px red !important;
 }
 
 .text-register {
     color: var(--gray-700);
 }
 
-.error-message-container {
-    height: 20px;
-    text-align: center;
-    padding-top: 10px;
-    font-weight: 500;
+.error-message {
+    color: red;
+    margin: 10px;
 }
 
 .mat-button {

@@ -12,38 +12,28 @@
                 <h3 class="subtitle subtitle-1">
                     É um prazer te ver por aqui
                 </h3>
-                <p class="text-font subtitle">
+                <p class="text-font subtitle subtitle-2">
                     Insira seus dados para fazer login
                 </p>
                 <form action="" class="user-data" [formGroup]="loginData">
-                    <mat-form-field class="mat-form-field">
-                        <mat-label>
-                            E-mail
-                        </mat-label>
-                        <input type="text" matInput class="mat-input" name="email" formControlName="email" required
-                            maxlength="40">
-                    </mat-form-field>
-                    <mat-form-field class="mat-form-field">
-                        <mat-label>
-                            Senha
-                        </mat-label>
-                        <input type="text" matInput class="mat-input" name="password"
-                            [type]="hide ? 'password' : 'text'" required maxlength="30" formControlName="password">
-                        <button mat-icon-button matSuffix (click)="hide = !hide" class="mat-icon-button" type="button">
+                    <label for="name" class="label">Email</label>
+                    <input class="input" type="text" formControlName="email" name="email" id="email"
+                    (ngModelChange)="inputTouched()" maxlength="40">
+                    <label for="password" class="label">Senha</label>
+                    <div class="password-container">
+                        <input class="input" [type]="hide ? 'password' : 'text'" formControlName="password" name="password"
+                            (ngModelChange)="inputTouched()" maxlength="30" autocomplete="password">
+                        <button mat-icon-button matSuffix (click)="hide = !hide" type="button" class="icon-button">
                             <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
                         </button>
-                        <mat-hint align="start"><a routerLink="/forget-password" class="text-font text-link forgout-password">Esqueci minha senha?</a>
-                        </mat-hint>
-                    </mat-form-field>
+                    </div>
                     <button mat-raised-button class="mat-button" (click)="enter()" type="submit">
                         <p class="mat-button-content">Entrar</p>
                     </button>
                 </form>
-                <div class="error-message-container">
-                    <mat-error *ngIf="loginError">
-                        Credenciais inválidas
-                    </mat-error>
-                </div>
+                <h4 class="error-message" *ngIf="loginError">
+                    Credenciais inválidas
+                </h4>
                 <p href="" class="text-font text-link text-register">
                     Ainda não tem uma conta? <span style="cursor: pointer;" (click)="scrollToRegister()">Crie aqui</span>
                 </p>

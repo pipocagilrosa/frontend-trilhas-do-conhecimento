@@ -8,6 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
+import { SessionService } from '../../../services/session.service';
 
 @Component({
   selector: 'app-animation-dialog',
@@ -26,15 +27,14 @@ export class AnimationDialogComponent {
   
   register: Register
   successMessage: any
-  private readonly authenticationKey = 'auth';
-  private readonly subKey = 'sub';
 
   constructor(
     public dialogRef: DialogRef<AnimationDialogComponent>,
     private validator: ValidatorService,
     @Inject(DIALOG_DATA) public data: any,
     private requests: RequestService,
-    private router: Router
+    private router: Router,
+    private sessionService: SessionService
     ) {
       this.register = new Register()
       this.successMessage = this.data.successMessage
@@ -52,8 +52,7 @@ export class AnimationDialogComponent {
         next: (data: any) => {
           auth = data.token
           sub = data.sub
-          sessionStorage.setItem(this.authenticationKey, auth)
-          sessionStorage.setItem(this.subKey, sub)
+          this.sessionService.setAuth(auth, sub)
           // this.router.navigate(['user-data/view'])
         },
         error: (err) => {

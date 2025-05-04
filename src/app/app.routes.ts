@@ -1,24 +1,35 @@
 import { Routes } from '@angular/router';
+import { MainLayoutComponent } from './layouts/main-layout/main-layout.component';
 
 export const routes: Routes = [
-    {
-        path: '',
-        loadChildren: () => import('./home/home.module').then(m => m.HomeModule)
-      },
+  {
+    path: '',
+    component: MainLayoutComponent,
+    children: [
       {
-        path: 'login',
-        loadChildren: () => import('./login/login.module').then(m => m.LoginModule)
-      },
-      {
-        path: 'register',
-        loadChildren: () => import('./register/register.module').then(m => m.RegisterModule)
-      },
-      {
-        path: 'student',
-        loadChildren: () => import('./student-area/student-area.module').then(m => m.StudentAreaModule)
-      },
-      {
-        path: '**',
-        redirectTo: ''
+        path: '', loadChildren: () => import('./home/home.module').then(m => m.HomeModule)
       }
+    ]
+  },
+  {
+    path: 'login',
+    loadChildren: () => import('./login/login.module').then(m => m.LoginModule)
+  },
+  {
+    path: 'register',
+    loadChildren: () => import('./register/register.module').then(m => m.RegisterModule)
+  },
+  {
+    path: 'student',
+    component: MainLayoutComponent,
+    children: [
+      {
+        path: '', loadChildren: () => import('./student-area/student-area.module').then(m => m.StudentAreaModule)
+      }
+    ]
+  },
+  {
+    path: '**',
+    redirectTo: ''
+  }
 ];

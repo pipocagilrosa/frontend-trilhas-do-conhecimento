@@ -249,6 +249,7 @@ label {
 }
 
 .input {
+    margin-top: 3px;
     height: 47px;
     border: solid 1.5px white;
     border-radius: 10px;
@@ -288,6 +289,7 @@ input.ng-invalid {
 
 .icon-button {
     position: absolute;
+    top: 4px;
     right: 50px;
     height: 100%;
 }
