@@ -1,11 +1,32 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { SessionService } from '../../services/session.service';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-header',
-  imports: [],
+  imports: [
+    CommonModule,
+    RouterModule
+  ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit {
 
+  isAuthenticated = false
+
+  constructor(
+    private sessionService: SessionService
+  ) { }
+
+  ngOnInit(): void {
+    console.log(this.sessionService.hasAuth())
+    this.isAuthenticated = this.sessionService.hasAuth()
+  }
+
+  goBack() {
+    window.history.back(); 
+  }
+  
 }
