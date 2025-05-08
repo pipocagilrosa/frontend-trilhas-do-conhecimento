@@ -9,7 +9,7 @@ export class RequestService {
 
   httpHeaders: HttpHeaders = new HttpHeaders({ 'Content-Type': 'application/json' });
 
-  url = 'https://back-piporosa.onrender.com/'
+  url = 'https://backend-trilhas-do-conhecimento.onrender.com/'
   constructor(private http: HttpClient) { }
 
   setAuthorization(auth?: string) {

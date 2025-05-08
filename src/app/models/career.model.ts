@@ -13,4 +13,5 @@ export class Career {
     contentTitle?: string
     contentSubtitle?: string
     categories?: Array<Course>
+    subscribed?: boolean
 }

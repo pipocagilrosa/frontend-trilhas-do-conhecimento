@@ -82,7 +82,7 @@ src/
 │   │
 │   ├── student-area/
 │   │   ├── pages/
-│   │   │   ├── dashboard.component.ts *
+│   │   │   ├── my-careers.component.ts *
 │   │   │   └── profile.component.ts *
 │   │   │
 │   │   ├── student-area.module.ts

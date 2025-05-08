@@ -3,16 +3,32 @@ import { ActivatedRouteSnapshot, Resolve, RouterStateSnapshot } from "@angular/r
 import { Observable, tap } from "rxjs";
 import { Career } from "../../models/career.model";
 import { RequestService } from "../http/request.service";
+import { SessionService } from "../../shared/services/session.service";
 
 @Injectable({ providedIn: 'root' })
 export class CareerDetailResolver implements Resolve<Career> {
 
-  constructor(private requestService: RequestService) {}
+  hasAuth: any
+
+  constructor(
+    private requestService: RequestService,
+    private sessionService: SessionService
+  ) {}
 
   resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Career | Observable<Career> | Promise<Career> {
+    this.hasAuth = this.sessionService.hasAuth()
+
     const id = route.paramMap.get('careerId')
-    const path = `career-tracks/${id}/categories`
-    return this.requestService.get<Career>(false, path)
+    let path = ''
+    let authorized: any
+    if(this.hasAuth) {
+      path = `career-tracks/${id}/categories/authenticated`
+      authorized = true
+    } else {
+      path = `career-tracks/${id}/categories`
+      authorized = false
+    }
+    return this.requestService.get<Career>(authorized, path)
   }
  
 }
