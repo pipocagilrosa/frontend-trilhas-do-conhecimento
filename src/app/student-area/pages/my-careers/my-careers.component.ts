@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Career } from '../../../models/career.model';
 
 @Component({
   selector: 'app-my-careers',
@@ -8,4 +10,17 @@ import { Component } from '@angular/core';
 })
 export class MyCareersComponent {
 
+  careerList: Array<Career> = []
+
+  constructor(
+    private router: Router,
+    private activatedRoute: ActivatedRoute
+  ) {
+  }
+
+  ngOnInit(): void {
+    this.activatedRoute.data.subscribe(({ careers }) => {
+      this.careerList = careers
+    })
+  }
 }

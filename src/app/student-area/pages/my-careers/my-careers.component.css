@@ -17,6 +17,13 @@ h1 {
     padding: 7rem 8.7rem 2rem 7.5rem;
 }
 
+h2 {
+    font-family: "Fredoka", serif;
+    font-style: normal;
+    font-size: 20px;
+    font-weight: 500;
+}
+
 .second-container__status {
     position: absolute;
     right: 1rem;

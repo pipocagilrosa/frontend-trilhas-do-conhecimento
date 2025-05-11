@@ -28,7 +28,8 @@ export class CareerDetailResolver implements Resolve<Career> {
       path = `career-tracks/${id}/categories`
       authorized = false
     }
-    return this.requestService.get<Career>(authorized, path)
+    const auth: any = sessionStorage.getItem('auth')
+    return this.requestService.get<Career>(authorized, path, auth)
   }
  
 }

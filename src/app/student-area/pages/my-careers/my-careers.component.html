@@ -1,7 +1,7 @@
 <div class="first_container">
     <div class="first_div">
         <h1>Minhas Trilhas</h1>
-        <p class="p_first_div">Olá Pedro,<br>
+        <p class="p_first_div">Olá {{careerList[0].userName}},<br>
             Que bom te ver por aqui!<br>
             <br>
             Aqui é seu ambiente de estudante!<br>
@@ -9,31 +9,25 @@
         </p>
     </div>
     <div class="img">
-        <img src="./assets/main-menu-img.svg" alt="">
+        <img src="main-menu-img.svg" alt="">
     </div>
 </div>
 
+<!-- <div id="second-div">
+    <div class="second-div__flexbox" *ngFor="let career of careerList"
+    (click)="goToComponent(career)">
+        <img [src]="career.image" alt="" width="48px" height="48px">
+        <h3 class="second-div__title">{{career.area}}</h3>
+        <p>{{career.description}}</p>
+    </div>
+</div> -->
 
 <div class="second_container">
-    <div class="text_main_menu">
+    <div class="text_main_menu" *ngFor="let career of careerList">
         <p class="second-container__status">Não Iniciado</p>
-        <img src="./assets/UI.png" alt="" style="height: 3rem; width: 3rem;">
-        <h2>UX DESIGN</h2>
-        <p class="second-container__description">Princípios de UX e UI Design, pesquisa e testes de usuário.</p>
-        <img src="./assets/duracao_nao_iniciado.svg" alt="">
-    </div>
-    <div class="text_main_menu">
-        <p class="second-container__status">Em andamento</p>
-        <img src="./assets/scrum.png" alt="" style="height: 3rem; width: 3rem">
-        <h2>Scrum Fundamentos</h2>
-        <p class="second-container__description">Introdução ao Scrum, papéis, sprints, backlog e entregas.</p>
-        <img src="./assets/duracao_andamento.svg" alt="">
-    </div>
-    <div class="text_main_menu">
-        <p class="second-container__status">Concluído</p>
-        <img src="./assets/Po.png" alt="" style="height: 3rem; width: 3rem">
-        <h2>Product Owner</h2>
-        <p class="second-container__description">Gestão do backlog e stakeholders, métricas e feedbacks.</p>
-        <img src="./assets/duracao_concluido.svg" alt="">
+        <img [src]="career.image" alt="" style="height: 3rem; width: 3rem;">
+        <h2>{{career.area}}</h2>
+        <p class="second-container__description">{{career.description}}</p>
+        <img src="duracao_nao_iniciado.svg" alt="">
     </div>
 </div>
