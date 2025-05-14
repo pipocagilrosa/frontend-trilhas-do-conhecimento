@@ -17,7 +17,8 @@ export class HeaderComponent implements OnInit {
   isAuthenticated = false
 
   constructor(
-    private sessionService: SessionService
+    private sessionService: SessionService,
+    private router: Router
   ) { }
 
   ngOnInit(): void {
@@ -28,5 +29,8 @@ export class HeaderComponent implements OnInit {
   goBack() {
     window.history.back(); 
   }
+
+  goTo() {
+    this.router.navigate([`student/${sessionStorage.get('sub')}/my-list`])
   
 }
