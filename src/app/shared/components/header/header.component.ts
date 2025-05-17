@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { SessionService } from '../../services/session.service';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-header',
@@ -30,7 +30,13 @@ export class HeaderComponent implements OnInit {
     window.history.back(); 
   }
 
-  goTo() {
-    this.router.navigate([`student/${sessionStorage.get('sub')}/my-list`])
+  goToStudentArea() {
+    const id = sessionStorage.getItem('sub')
+    this.router.navigate([`student/${id}/my-list`])
+  }
+
+  goToHome() {
+    this.router.navigate([''])
+  }
   
 }
