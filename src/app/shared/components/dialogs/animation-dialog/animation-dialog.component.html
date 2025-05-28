@@ -6,13 +6,13 @@
             </mat-icon>
         </button>
     </div>
-    <img src="check-circle.png" alt="check-circle" class="img">
     <h1>
-        Cadastro efetuado com sucesso!
+        Cadastro realizado
+        com sucesso!
     </h1>
-    <h3 style="width: 374px; margin: auto;">
-        Você receberá um código de verificação no seu e-mail.
-    </h3>
+    <button mat-button class="button cancel" style="color: white;" (click)="navigateTo()">
+        Acesse sua trilha
+    </button>
 </div>
 <div class="mat-card" *ngIf="!successMessage">
     <div style="display: flex; justify-content: end;">

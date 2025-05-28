@@ -23,7 +23,6 @@ import { SessionService } from '../../../services/session.service';
   styleUrl: './animation-dialog.component.css'
 })
 export class AnimationDialogComponent {
-
   
   register: Register
   successMessage: any
@@ -40,7 +39,14 @@ export class AnimationDialogComponent {
       this.successMessage = this.data.successMessage
   }
 
-  ngOnDestroy(): void {
+  navigateTo() {
+    this.dialogRef.close()
+    const studentId = sessionStorage.getItem('sub')
+    const path = `student/${studentId}/my-list`
+    this.router.navigate([path])
+  }
+
+  ngOnInit(): void {
       if (this.successMessage) {
         let auth
       let sub

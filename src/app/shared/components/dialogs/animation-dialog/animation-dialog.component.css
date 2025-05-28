@@ -11,10 +11,14 @@
 }
 
 h1 {
-    font-size: 25px;
+    font-size: 40px;
     font-style: normal;
-    font-weight: 500;
-    line-height: 24px;
+    font-weight: 600;
+    font-family: "Fredoka", serif;
+    width: 80%;
+    margin: 4rem auto 2rem auto;
+    line-height: 2.5rem;
+
 }
 
 h3 {
@@ -27,4 +31,21 @@ h3 {
 .mat-button {
     padding-left: 16px; 
     border-radius: 0px 15px;
+}
+
+.button {
+    border: 2px solid #0020c0;
+    width: 207px;
+    height: 44px;
+    background-color: #0020C0;
+    border-radius: 50px;
+    font-family: "Fredoka", serif;
+    font-style: normal;
+    font-weight: 500px;
+    font-size: 20px;
+    line-height: 22.4px;
+    color: #FFFFFF;
+    cursor: pointer;
+    border-radius: 10px !important;
+    background-color: blue;
 }
