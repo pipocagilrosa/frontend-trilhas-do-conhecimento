@@ -83,7 +83,7 @@ src/
 │   ├── student-area/
 │   │   ├── pages/
 │   │   │   ├── my-careers.component.ts *
-│   │   │   └── profile.component.ts *
+│   │   │   └── my-trail.component.ts *
 │   │   │
 │   │   ├── student-area.module.ts
 │   │   └── student.service.ts           # Student-specific logic

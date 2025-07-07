@@ -1,0 +1,10 @@
+.container-header {
+    background-color: #F2F2F2;
+    display: flex;
+    justify-content: center;
+}
+
+.header__content-header {
+    display: flex;
+    flex-direction: column;
+}
