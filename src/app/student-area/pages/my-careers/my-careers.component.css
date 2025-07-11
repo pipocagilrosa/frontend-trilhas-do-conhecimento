@@ -48,8 +48,9 @@ p {
     gap: 2rem;
     flex-direction: row;
     align-items: center;
-    height: 25rem;
     background-color: #FFCF52;
+    flex-wrap: wrap;
+    padding: 4rem 0;
     
 }
 

@@ -2,9 +2,129 @@
     background-color: #F2F2F2;
     display: flex;
     justify-content: center;
+    padding: 2.5rem 0 2rem 0;
 }
 
-.header__content-header {
+.header__content {
     display: flex;
     flex-direction: column;
+    width: 1200px;
+}
+
+.header__title {
+    font-family: "Fredoka", serif;
+    font-style: normal;
+    font-size: 40px;
+    font-weight: 600;
+    color: #252525;
+    line-height: 100%;
+}
+
+.header__description {
+    color: #252525;
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+.container-bar {
+    background-color: #ffcf52;
+    display: flex;
+    justify-content: center;
+}
+
+.bar__content {
+    display: flex;
+    width: 1200px;
+    gap: 2rem;
+}
+
+.bar__level {
+    font-family: "Fredoka", serif;
+    font-style: normal;
+    color: #252525;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.container-main {
+    display: flex;
+    justify-content: center;
+    background: white;
+    margin: 4rem;
+}
+
+.main__container-topic {
+    background: #F2F2F2;
+    width: 1000px;
+    border-radius: 1rem;
+    padding: 3rem 2rem;
+}
+
+.main__title {
+    font-family: "Fredoka", serif;
+    font-style: normal;
+    color: #252525;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.main__description {
+    font-family: "Fredoka", serif;
+    font-style: normal;
+    color: #252525;
+    font-size: 1.2rem;
+    font-weight: 400;   
+}
+
+.main__container-course {
+    background-color: white;
+    border-radius: 1rem;
+    padding: 2rem 2rem 4rem 2rem;
+    display: flex;
+    position: relative;
+}
+
+.course__content-1 {
+    margin-right: 1rem;
+}
+
+.course__title {
+    font-family: "Fredoka", serif;
+    font-style: normal;
+    color: #252525;
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 0.8rem; 
+    margin-top: 0;
+}
+
+.course__description {
+    color: #252525;
+    font-size: 1rem;
+    font-weight: 400;
+    margin-top: 0;
+}
+
+.circle {
+    border-radius: 50%;
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 3px solid black;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circle-2 {
+    border-radius: 50%;
+    width: 0.9rem;
+    height: 0.9rem;
+    cursor: pointer;
+    background: #000000;
+}
+
+a {
+    text-decoration: underline;
+    cursor: pointer;
 }
