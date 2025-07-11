@@ -48,8 +48,9 @@ p {
     gap: 2rem;
     flex-direction: row;
     align-items: center;
-    height: 25rem;
     background-color: #FFCF52;
+    flex-wrap: wrap;
+    padding: 4rem 0;
     
 }
 
@@ -66,4 +67,8 @@ p {
     box-sizing: border-box;
     cursor: pointer;
     position: relative;
+}
+
+.text_main_menu:hover {
+    box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.322);
 }

@@ -23,4 +23,8 @@ export class MyCareersComponent {
       this.careerList = careers
     })
   }
+
+  goToComponent() {    
+    this.router.navigate([`/trail/`])
+  }
 }
