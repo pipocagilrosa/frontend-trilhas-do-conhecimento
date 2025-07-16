@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-my-trail',
-  imports: [],
+  standalone: false,
   templateUrl: './my-trail.component.html',
   styleUrl: './my-trail.component.css'
 })

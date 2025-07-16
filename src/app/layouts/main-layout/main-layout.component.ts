@@ -9,8 +9,7 @@ import { MyTrailComponent } from '../../student-area/pages/my-trail/my-trail.com
   imports: [
     HeaderComponent,
     RouterOutlet,
-    FooterComponent,
-    MyTrailComponent
+    FooterComponent
   ],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.css'
