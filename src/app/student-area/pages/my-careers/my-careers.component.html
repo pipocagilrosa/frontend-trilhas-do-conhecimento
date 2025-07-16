@@ -24,7 +24,7 @@
 
 <div class="second_container">
     <div class="text_main_menu" *ngFor="let career of careerList"
-    (click)="goToComponent()">
+    (click)="goToComponent(career.id)">
         <p class="second-container__status">Não Iniciado</p>
         <img [src]="career.image" alt="" style="height: 3rem; width: 3rem;">
         <h2>{{career.area}}</h2>
