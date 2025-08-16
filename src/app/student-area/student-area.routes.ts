@@ -25,7 +25,7 @@ export const studentAreaRoutes: Routes = [
     path: ':studentId/my-trail/:trailId',
     component: MyTrailComponent,
     resolve: {
-      trail: MyTrailResolver
+      career: MyTrailResolver
     }
   }
 ];

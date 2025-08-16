@@ -44,20 +44,30 @@
     color: #252525;
     font-size: 1.2rem;
     font-weight: 500;
+    cursor: pointer;
+}
+
+.bar__level:hover, .bar__level.active {
+    text-decoration: underline;
+    text-decoration-color: #0020C0;
+    text-decoration-thickness: 2.5px;
+    text-decoration-style: solid;
 }
 
 .container-main {
     display: flex;
     justify-content: center;
     background: white;
-    margin: 4rem;
+    flex-direction: column;
+    margin-bottom: 5rem;
 }
 
 .main__container-topic {
     background: #F2F2F2;
     width: 1000px;
     border-radius: 1rem;
-    padding: 3rem 2rem;
+    margin: 5rem auto 0 auto;
+    padding: 2rem 2rem 3rem 2rem;
 }
 
 .main__title {
@@ -74,6 +84,7 @@
     color: #252525;
     font-size: 1.2rem;
     font-weight: 400;   
+    margin-bottom: 0;
 }
 
 .main__container-course {
@@ -82,10 +93,17 @@
     padding: 2rem 2rem 4rem 2rem;
     display: flex;
     position: relative;
+    margin-top: 2rem;
 }
 
 .course__content-1 {
     margin-right: 1rem;
+}
+
+.course__content-3 {
+    position: absolute;
+    bottom: 1rem;
+    right: 2rem;
 }
 
 .course__title {

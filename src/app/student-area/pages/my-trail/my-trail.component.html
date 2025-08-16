@@ -1,36 +1,43 @@
 <div class="container-header">
     <div class="header__content">
         <h1 class="header__title">
-            Trilha de UX/UI Design
+            {{ career.contentTitle }}
         </h1>
         <h2 class="header__description">
-            Bem vindo a sua trilha de UX/UI Design. <br>
+            Bem vindo a sua trilha de {{ career.area }}. <br>
             Aprecie nossa curadoria sem moderação!
         </h2>
     </div>
 </div>
 <div class="container-bar">
     <div class="bar__content">
-        <h3 class="bar__level">
+        <h3 class="bar__level" 
+        (click)="changeLevel('beginner')"
+        [ngClass]="{ 'active': selectedLevel === 'beginner'}">
             Iniciante
         </h3>
-        <h3 class="bar__level">
-            Iniciante
+        <h3 class="bar__level" 
+        (click)="changeLevel('intermediate')"
+        [ngClass]="{ 'active': selectedLevel === 'intermediate'}">
+            Intermediário
         </h3>
-        <h3 class="bar__level">
-            Iniciante
+        <h3 class="bar__level" 
+        (click)="changeLevel('advanced')"
+        [ngClass]="{ 'active': selectedLevel === 'advanced'}">
+            Avançado
         </h3>
     </div>
 </div>
 <div class="container-main">
-    <div class="main__container-topic">
+    <div class="main__container-topic" *ngFor="let topic of currentList; let i = index">
         <h3 class="main__title">
-            1 - Conhecendo a carreira
+            {{ topic.topic }}
         </h3>
         <h4 class="main__description">
-            Nesta etapa você vai conhecer mais sobre as diferentes áreas de atuação de um design e UX.
+            Nesta etapa você vai conhecer mais sobre as diferentes áreas de atuação de 
+            um profissional de {{ career.area }}.
         </h4>
-        <div class="main__container-course">
+        <div class="main__container-course" *ngFor="let course of currentList[i].courses">
             <div class="course__content-1">
                 <div class="circle">
                     <div class="circle-2">
@@ -40,17 +47,17 @@
             </div>
             <div class="course__content-2">
                 <h3 class="course__title">
-                    Vídeo sobre a carreira de designer no Brasil
+                    {{ course.title }}
                 </h3>
                 <h4 class="course__description">
-                    Vídeo no youtube do canal Bom dia UX - duração 35 minutos
+                    {{ course.description }}
                 </h4>
-                <a>
-                    Acessar vídeo
+                <a [href]="course.url" target="_blank">
+                    Acessar {{ course.typeContent }}
                 </a>
             </div>
             <div class="course__content-3">
-                <p>Disponível em Português</p>
+                <p>Disponível em {{ course.language }}</p>
             </div>
         </div>
     </div>

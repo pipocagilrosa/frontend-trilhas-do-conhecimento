@@ -25,7 +25,6 @@ export class MyCareersComponent {
   }
 
   goToComponent(careerId: any) {    
-    console.log(`${sessionStorage.getItem('sub')}/my-trail/ae22a857-4dc1-49ae-a874-6a4beff74f4b`)
-    this.router.navigate([`${sessionStorage.getItem('sub')}/my-trail/ae22a857-4dc1-49ae-a874-6a4beff74f4b`])
+    this.router.navigate([`student/${sessionStorage.getItem('sub')}/my-trail/${careerId}`])
   }
 }
