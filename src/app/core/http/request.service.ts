@@ -9,7 +9,7 @@ export class RequestService {
 
   httpHeaders: HttpHeaders = new HttpHeaders({ 'Content-Type': 'application/json' });
 
-  url = 'https://trilhaconhecimento-jakltgda.b4a.run/'
+  url = 'https://trilhaconhecimento-gkdbkoc9.b4a.run/'
   constructor(private http: HttpClient) { }
 
   setAuthorization(auth?: string) {
@@ -42,3 +42,4 @@ export class RequestService {
 
 
 }
+
