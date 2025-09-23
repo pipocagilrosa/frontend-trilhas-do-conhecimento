@@ -3,6 +3,7 @@ import { MyCareersComponent } from './pages/my-careers/my-careers.component';
 import { MyCareersResolver } from '../core/resolve/my-careers.resolve';
 import { MyTrailComponent } from './pages/my-trail/my-trail.component';
 import { MyTrailResolver } from '../core/resolve/my-trail.resolve';
+import { MyFavoritesComponent } from './pages/my-favorites/my-favorites.component';
 // import { DashboardComponent } from './pages/dashboard.component';
 // import { ProfileComponent } from './pages/profile.component';
 // import { AuthGuard } from '../core/auth/auth.guard';
@@ -19,6 +20,13 @@ export const studentAreaRoutes: Routes = [
     component: MyCareersComponent,
     resolve: {
       careers: MyCareersResolver
+    }
+  },
+  {
+    path: ':studentId/my-favorites',
+    component: MyFavoritesComponent,
+    resolve: {
+      career: MyTrailResolver
     }
   },
   {

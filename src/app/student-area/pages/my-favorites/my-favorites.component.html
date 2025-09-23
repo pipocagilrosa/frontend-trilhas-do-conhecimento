@@ -1,0 +1,49 @@
+<div class="container-header">
+    <div class="header__content">
+        <h1 class="header__title">
+            {{ career.contentTitle }}
+        </h1>
+        <h2 class="header__description">
+            Bem vindo a sua trilha de {{ career.area }}. <br>
+            Aprecie nossa curadoria sem moderação!
+        </h2>
+    </div>
+</div>
+<div class="container-bar">
+    <div class="bar__content">
+    </div>
+</div>
+<div class="container-main">
+    <div class="main__container-topic" *ngFor="let topic of currentList; let i = index">
+        <h3 class="main__title">
+            {{ topic.topic }}
+        </h3>
+        <h4 class="main__description">
+            Nesta etapa você vai conhecer mais sobre as diferentes áreas de atuação de 
+            um profissional de {{ career.area }}.
+        </h4>
+        <div class="main__container-course" *ngFor="let course of currentList[i].courses">
+            <div class="course__content-1">
+                <div class="circle">
+                    <div class="circle-2">
+
+                    </div>
+                </div>
+            </div>
+            <div class="course__content-2">
+                <h3 class="course__title">
+                    {{ course.title }}
+                </h3>
+                <h4 class="course__description">
+                    {{ course.description }}
+                </h4>
+                <a [href]="course.url" target="_blank">
+                    Acessar {{ course.typeContent }}
+                </a>
+            </div>
+            <div class="course__content-3">
+                <p>Disponível em {{ course.language }}</p>
+            </div>
+        </div>
+    </div>
+</div>
