@@ -33,9 +33,6 @@ export class MyTrailComponent {
     this.advancedTopics = this.career.topics.filter((t: any) => t.level === "Avançado")
   
     this.currentList = this.beginnerTopics
-    console.log(this.intermediateTopics)
-    console.log(this.beginnerTopics)
-    console.log(this.advancedTopics)
   }
 
   changeLevel(level: 'beginner' | 'intermediate' | 'advanced') {

@@ -35,6 +35,11 @@ export class HeaderComponent implements OnInit {
     this.router.navigate([`student/${id}/my-list`])
   }
 
+  goToFavoritesArea() {
+    const id = sessionStorage.getItem('sub')
+    this.router.navigate([`student/${id}/my-favorites`])
+  }
+
   goToHome() {
     this.router.navigate([''])
   }
