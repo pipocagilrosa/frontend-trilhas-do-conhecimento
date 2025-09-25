@@ -1,16 +1,17 @@
 import { Component } from '@angular/core';
 import { Career } from '../../../models/career.model';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Course } from '../../../models/course.model';
 
 @Component({
   selector: 'app-my-favorites',
-  imports: [],
+  standalone: false,
   templateUrl: './my-favorites.component.html',
   styleUrl: './my-favorites.component.css'
 })
 export class MyFavoritesComponent {
 
-  career!: Career
+  courses!: Course[]
   beginnerTopics = []
   intermediateTopics = []
   advancedTopics = []
@@ -24,8 +25,9 @@ export class MyFavoritesComponent {
   }
 
   ngOnInit(): void {
-    this.activatedRoute.data.subscribe(({ career }) => {
-      this.career = career
+    this.activatedRoute.data.subscribe(({ courses }) => {
+      console.log(courses)
+      this.courses = courses
     })
   }
 

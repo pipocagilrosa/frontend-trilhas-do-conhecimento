@@ -5,4 +5,7 @@ export class Course {
     topic?: string
     level?: string
     items?: any
+    url?: any
+    typeContent?: any
+    language?: any
 }
