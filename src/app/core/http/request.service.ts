@@ -25,7 +25,7 @@ export class RequestService {
       headers: authorized ? this.setAuthorization(auth) : this.httpHeaders
     })
   }
-
+ 
   get<T>(authorized: boolean, path: string, auth?: string): Observable<T> {
     return this.http.get<T>(`${this.url}${path}`, {
       headers: authorized ? this.setAuthorization(auth) : this.httpHeaders
@@ -36,8 +36,10 @@ export class RequestService {
     return this.http.delete<T>(`${this.url}user/${id}/${path}`, { headers: this.setAuthorization(auth) })
   }
 
-  put<T>(id: string, param: T, auth: string, path: string): Observable<T> {
-    return this.http.put<T>(`${this.url}user/${id}/${path}`, param, { headers: this.setAuthorization(auth) })
+  put<T>(authorized: boolean, param: T, auth: string, path: string): Observable<T> {
+    return this.http.put<T>(`${this.url}${path}`, param, {
+        headers: authorized ? this.setAuthorization(auth) : this.httpHeaders
+      })
   }
 
 

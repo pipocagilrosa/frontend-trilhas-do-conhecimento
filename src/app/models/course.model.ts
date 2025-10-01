@@ -8,4 +8,6 @@ export class Course {
     url?: any
     typeContent?: any
     language?: any
+    isFavorite?: any
+    isCompleted?: any
 }

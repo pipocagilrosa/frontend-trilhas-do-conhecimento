@@ -12,8 +12,9 @@ export function httpInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn):
 
     return next(req).pipe(
         finalize(() => {
-            console.log('request finished')
-            sharedService.hideLoadingIcon()
+            setTimeout(() => {
+                sharedService.hideLoadingIcon();
+            }, 1000);
         })
     );
 }
