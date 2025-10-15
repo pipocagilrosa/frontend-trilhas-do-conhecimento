@@ -11,6 +11,7 @@ import { Career } from '../../../models/career.model';
 export class MyCareersComponent {
 
   careerList: Array<Career> = []
+  status: any
 
   constructor(
     private router: Router,
@@ -22,6 +23,7 @@ export class MyCareersComponent {
     this.activatedRoute.data.subscribe(({ careers }) => {
       this.careerList = careers
     })
+
   }
 
   goToComponent(careerId: any) {    

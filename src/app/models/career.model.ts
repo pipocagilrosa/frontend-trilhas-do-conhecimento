@@ -16,4 +16,5 @@ export class Career {
     subscribed?: boolean
     userName?: string
     topics?: any
+    status?: any
 }

@@ -5,12 +5,14 @@ import { MyCareersComponent } from "./pages/my-careers/my-careers.component";
 import { CommonModule } from "@angular/common";
 import { MyTrailComponent } from "./pages/my-trail/my-trail.component";
 import { MyFavoritesComponent } from "./pages/my-favorites/my-favorites.component";
+import { TrailStatusPipe } from "../pipe/trail-status.pipe";
 
 @NgModule({
     declarations: [
       MyCareersComponent,
       MyTrailComponent,
-      MyFavoritesComponent
+      MyFavoritesComponent,
+      TrailStatusPipe
     ],
     imports: [
       RouterModule.forChild(studentAreaRoutes),
