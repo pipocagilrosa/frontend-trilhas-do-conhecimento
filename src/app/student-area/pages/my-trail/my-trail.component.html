@@ -12,18 +12,18 @@
 <div class="container-bar">
     <div class="bar__content">
         <h3 class="bar__level" 
-        (click)="changeLevel('beginner')"
-        [ngClass]="{ 'active': selectedLevel === 'beginner'}">
+        (click)="changeLevel('Iniciante')"
+        [ngClass]="{ 'active': selectedLevel === 'Iniciante'}">
             Iniciante
         </h3>
         <h3 class="bar__level" 
-        (click)="changeLevel('intermediate')"
-        [ngClass]="{ 'active': selectedLevel === 'intermediate'}">
+        (click)="changeLevel('Intermediário')"
+        [ngClass]="{ 'active': selectedLevel === 'Intermediário'}">
             Intermediário
         </h3>
         <h3 class="bar__level" 
-        (click)="changeLevel('advanced')"
-        [ngClass]="{ 'active': selectedLevel === 'advanced'}">
+        (click)="changeLevel('Avançado')"
+        [ngClass]="{ 'active': selectedLevel === 'Avançado'}">
             Avançado
         </h3>
     </div>
@@ -39,7 +39,7 @@
         </h4>
         <div class="main__container-course" *ngFor="let course of currentList[i].courses">
             <div class="course__content-1">
-                <div class="circle" (click)="completeCourse(!course.isCompleted, course.id)">
+                <div class="circle" (click)="completeCourse(!course.isCompleted, course.id, currentList[i].level)">
                     <div class="circle-2" *ngIf="course.isCompleted === true">
 
                     </div>
@@ -58,9 +58,9 @@
             </div>
             <div class="course__content-3">
                 <p>Disponível em {{ course.language }}</p>
-                <img (click)="favoriteCourse(true, course.id)" 
+                <img (click)="favoriteCourse(true, course.id, currentList[i].level)" 
                 *ngIf="course.isFavorite === false" class="content-3__img" src="heart.png" alt="favorite-icon">
-                <img (click)="favoriteCourse(false, course.id)"
+                <img (click)="favoriteCourse(false, course.id, currentList[i].level)"
                 *ngIf="course.isFavorite === true" class="content-3__img" src="heart-fill.png" alt="favorite-icon">
             </div>
         </div>

@@ -12,49 +12,48 @@ import { RequestService } from '../../../core/http/request.service';
 export class MyTrailComponent {
 
   career!: Career
-  beginnerTopics = []
-  intermediateTopics = []
-  advancedTopics = []
+  beginnerTopics: any
+  intermediateTopics: any
+  advancedTopics: any
   currentList: any = []
-  selectedLevel: 'beginner' | 'intermediate' | 'advanced' = 'beginner'
+  selectedLevel: 'Iniciante' | 'Intermediário' | 'Avançado' = 'Iniciante'
 
   constructor(
     private router: Router,
     private activatedRoute: ActivatedRoute,
-    private requestService: RequestService,
-    private route: ActivatedRouteSnapshot
+    private requestService: RequestService
   ) {
   }
 
   ngOnInit(): void {
     this.activatedRoute.data.subscribe(({ career }) => {
       this.career = career
+      if (Array.isArray(this.career.topics)) {
+        this.beginnerTopics = this.career.topics.filter((t: any) => t.level === "Iniciante")
+        this.intermediateTopics = this.career.topics.filter((t: any) => t.level === "Intermediário")
+        this.advancedTopics = this.career.topics.filter((t: any) => t.level === "Avançado")
+      }
     })
-
-    this.beginnerTopics = this.career.topics.filter((t: any) => t.level === "Iniciante")
-    this.intermediateTopics = this.career.topics.filter((t: any) => t.level === "Intermediário")
-    this.advancedTopics = this.career.topics.filter((t: any) => t.level === "Avançado")
-  
     this.currentList = this.beginnerTopics
   }
 
-  changeLevel(level: 'beginner' | 'intermediate' | 'advanced') {
+  changeLevel(level: 'Iniciante' | 'Intermediário' | 'Avançado') {
     this.selectedLevel = level
 
     switch (level) {
-      case 'beginner':
+      case 'Iniciante':
         this.currentList = this.beginnerTopics
         break
-      case 'intermediate':
+      case 'Intermediário':
         this.currentList = this.intermediateTopics
         break
-      case 'advanced':
+      case 'Avançado':
         this.currentList = this.advancedTopics
         break
     }
   }
 
-  completeCourse(completed: boolean, courseId: any) {
+  completeCourse(completed: boolean, courseId: any, currentLevel: any) {
     const auth: any = sessionStorage.getItem('auth')
     const sub: any = sessionStorage.getItem('sub')
     let path = `user/${sub}/course/${courseId}/completed`
@@ -64,13 +63,14 @@ export class MyTrailComponent {
 
     this.requestService.put<any>(true, body, auth, path).subscribe({
       next: () => {
-        path = `user/${sub}/favorite-courses`
-        this.reloadInfo(path, auth)
+        const id = this.activatedRoute.snapshot.paramMap.get('trailId')
+        path = `career-tracks/my-enrollments/${id}`
+        this.reloadInfo(path, auth, currentLevel)
       }
     })
   }
 
-  favoriteCourse(favorite: boolean, courseId: any) {
+  favoriteCourse(favorite: boolean, courseId: any, currentLevel: any) {
     const auth: any = sessionStorage.getItem('auth')
     const sub: any = sessionStorage.getItem('sub')
     let path = `user/${sub}/course/${courseId}/favorite`
@@ -80,17 +80,23 @@ export class MyTrailComponent {
 
     this.requestService.put<any>(true, body, auth, path).subscribe({
       next: () => {
-        const id = this.route.paramMap.get('trailId')
+        const id = this.activatedRoute.snapshot.paramMap.get('trailId')
         path = `career-tracks/my-enrollments/${id}`
-        this.reloadInfo(path, auth)
+        this.reloadInfo(path, auth, currentLevel)
       }
     })
   }
 
-  reloadInfo(path: string, auth: string) {
+  reloadInfo(path: string, auth: string, currentLevel: any) {
     this.requestService.get<Career>(true, path, auth).subscribe({
       next: (career) => {
         this.career = career
+        if (Array.isArray(this.career.topics)) {
+        this.beginnerTopics = this.career.topics.filter((t: any) => t.level === "Iniciante")
+        this.intermediateTopics = this.career.topics.filter((t: any) => t.level === "Intermediário")
+        this.advancedTopics = this.career.topics.filter((t: any) => t.level === "Avançado")
+        this.changeLevel(currentLevel)
+      }
       }
     })
   }

@@ -14,7 +14,7 @@ export function httpInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn):
         finalize(() => {
             setTimeout(() => {
                 sharedService.hideLoadingIcon();
-            }, 1000);
+            }, 1700);
         })
     );
 }

@@ -29,6 +29,8 @@
         <img [src]="career.image" alt="" style="height: 3rem; width: 3rem;">
         <h2>{{career.area}}</h2>
         <p class="second-container__description">{{career.description}}</p>
-        <img src="duracao_nao_iniciado.svg" alt="">
+        <img src="duracao_nao_iniciado.svg" *ngIf="career.status === 'not_started'" alt="">
+        <img src="duracao_andamento.svg" *ngIf="career.status === 'in_progress'" alt="">
+        <img src="duracao_concluido.svg" *ngIf="career.status === 'completed'" alt="">
     </div>
 </div>
