@@ -7,7 +7,7 @@
 
 .header__content {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     width: 1200px;
 }
 
@@ -152,4 +152,57 @@ a {
 
 .content-3__img {
     cursor: pointer;
+}
+
+.header__filter {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+}
+
+.header__input {
+    border: 0.1rem solid var(--gray-600);
+    width: 22rem;
+    border-radius: 2.5rem;
+    height: 2rem;
+    padding-left: 1.5rem;
+}
+
+.header__input::placeholder {
+    color: var(--gray-600);
+    font-family: "Fredoka", serif;
+    font-style: normal;
+    font-size: 1rem;
+}
+
+.header__img {
+    cursor: pointer;
+    position: absolute;
+    bottom: 0.6rem;
+    right: 1.5rem;
+}
+
+.header__words {
+    display: flex;
+    gap: 0.5rem;
+    position: absolute;
+    bottom: 0.4rem;
+    left: 8rem;
+}
+
+.word {
+    background: var(--blue);
+    font-family: "Fredoka", serif;
+    font-style: normal;
+    font-size: 1rem;
+    color: white;
+    padding: 0.2rem 0.9rem;
+    border-radius: 2rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+.close {
+    cursor: pointer;
+    padding: 0 0 0 0.3rem;
 }

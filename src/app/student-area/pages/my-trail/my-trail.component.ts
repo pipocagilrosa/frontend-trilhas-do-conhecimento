@@ -7,7 +7,8 @@ import { RequestService } from '../../../core/http/request.service';
   selector: 'app-my-trail',
   standalone: false,
   templateUrl: './my-trail.component.html',
-  styleUrl: './my-trail.component.css'
+  styleUrls: ['./my-trail.component.css']
+  // Alterar para styleUrl em todos os componentes
 })
 export class MyTrailComponent {
 
@@ -17,6 +18,8 @@ export class MyTrailComponent {
   advancedTopics: any
   currentList: any = []
   selectedLevel: 'Iniciante' | 'Intermediário' | 'Avançado' = 'Iniciante'
+  input = ''
+  words: string[] = []
 
   constructor(
     private router: Router,
@@ -25,16 +28,26 @@ export class MyTrailComponent {
   ) {
   }
 
-  ngOnInit(): void {
-    this.activatedRoute.data.subscribe(({ career }) => {
-      this.career = career
-      if (Array.isArray(this.career.topics)) {
-        this.beginnerTopics = this.career.topics.filter((t: any) => t.level === "Iniciante")
-        this.intermediateTopics = this.career.topics.filter((t: any) => t.level === "Intermediário")
-        this.advancedTopics = this.career.topics.filter((t: any) => t.level === "Avançado")
-      }
-    })
-    this.currentList = this.beginnerTopics
+  // ngOnInit(): void {
+  //   this.activatedRoute.data.subscribe(({ career }) => {
+  //     this.career = career
+  //     if (Array.isArray(this.career.topics)) {
+  //       this.beginnerTopics = this.career.topics.filter((t: any) => t.level === "Iniciante")
+  //       this.intermediateTopics = this.career.topics.filter((t: any) => t.level === "Intermediário")
+  //       this.advancedTopics = this.career.topics.filter((t: any) => t.level === "Avançado")
+  //     }
+  //   }) 
+  //   this.currentList = this.beginnerTopics
+  // }
+
+  search() {
+    this.words.push(this.input)
+    this.input = ''
+    console.log(this.words)
+  }
+
+  remove(word: string) {
+    this.words = this.words.filter(w => w !== word);
   }
 
   changeLevel(level: 'Iniciante' | 'Intermediário' | 'Avançado') {
@@ -92,11 +105,11 @@ export class MyTrailComponent {
       next: (career) => {
         this.career = career
         if (Array.isArray(this.career.topics)) {
-        this.beginnerTopics = this.career.topics.filter((t: any) => t.level === "Iniciante")
-        this.intermediateTopics = this.career.topics.filter((t: any) => t.level === "Intermediário")
-        this.advancedTopics = this.career.topics.filter((t: any) => t.level === "Avançado")
-        this.changeLevel(currentLevel)
-      }
+          this.beginnerTopics = this.career.topics.filter((t: any) => t.level === "Iniciante")
+          this.intermediateTopics = this.career.topics.filter((t: any) => t.level === "Intermediário")
+          this.advancedTopics = this.career.topics.filter((t: any) => t.level === "Avançado")
+          this.changeLevel(currentLevel)
+        }
       }
     })
   }

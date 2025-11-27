@@ -6,6 +6,7 @@ import { CommonModule } from "@angular/common";
 import { MyTrailComponent } from "./pages/my-trail/my-trail.component";
 import { MyFavoritesComponent } from "./pages/my-favorites/my-favorites.component";
 import { TrailStatusPipe } from "../pipe/trail-status.pipe";
+import { FormsModule } from "@angular/forms";
 
 @NgModule({
     declarations: [
@@ -16,8 +17,12 @@ import { TrailStatusPipe } from "../pipe/trail-status.pipe";
     ],
     imports: [
       RouterModule.forChild(studentAreaRoutes),
-      CommonModule
-    ]
+      CommonModule,
+      FormsModule
+    ],
+    exports: [
+  FormsModule
+]
   })
 
   export class StudentAreaModule {}

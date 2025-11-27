@@ -1,12 +1,30 @@
 <div class="container-header">
     <div class="header__content">
-        <h1 class="header__title">
-            {{ career.contentTitle }}
-        </h1>
-        <h2 class="header__description">
-            Bem vindo a sua trilha de {{ career.area }}. <br>
-            Aprecie nossa curadoria sem moderação!
-        </h2>
+        <div class="header__text">
+            <h1 class="header__title">
+                Trilha de UX
+                <!-- {{ career.contentTitle }} -->
+            </h1>
+            <h2 class="header__description">
+                Bem vindo a sua trilha <br>
+                <!-- Bem vindo a sua trilha de {{ career.area }}. <br> -->
+                Aprecie nossa curadoria sem moderação!
+            </h2>
+        </div>
+        <!-- 380 * 34 -->
+        <div class="header__filter">
+            <form action="">
+                <input type="text" placeholder="Pesquisa" [(ngModel)]="input"
+                name="search" class="header__input" (keyup.enter)="search()">
+            </form>
+            <img src="lupa.png" alt="" class="header__img" (click)="search()">
+            <div class="header__words">
+                <h3 *ngFor="let word of words; let i = index" class="word">
+                    {{ word }}
+                <span class="word close" (click)="remove(words[i])">X</span>
+                </h3>
+            </div>
+        </div>
     </div>
 </div>
 <div class="container-bar">
