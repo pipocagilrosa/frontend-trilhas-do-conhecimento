@@ -11,18 +11,21 @@
                 Aprecie nossa curadoria sem moderação!
             </h2>
         </div>
-        <!-- 380 * 34 -->
         <div class="header__filter">
             <form action="">
                 <input type="text" placeholder="Pesquisa" [(ngModel)]="input"
                 name="search" class="header__input" (keyup.enter)="search()">
             </form>
-            <img src="lupa.png" alt="" class="header__img" (click)="search()">
-            <div class="header__words">
-                <h3 *ngFor="let word of words; let i = index" class="word">
-                    {{ word }}
-                <span class="word close" (click)="remove(words[i])">X</span>
-                </h3>
+            <div class="header__action">
+                <div class="header__words">
+                    <h3 *ngFor="let word of words; let i = index" class="word">
+                        {{ word }}
+                    <span class="word close" (click)="remove(words[i])">X</span>
+                    </h3>
+                </div>
+                <div class="header__img">
+                    <img src="lupa.png" alt="" class="img" (click)="search()">
+                </div>
             </div>
         </div>
     </div>
