@@ -28,17 +28,17 @@ export class MyTrailComponent {
   ) {
   }
 
-  // ngOnInit(): void {
-  //   this.activatedRoute.data.subscribe(({ career }) => {
-  //     this.career = career
-  //     if (Array.isArray(this.career.topics)) {
-  //       this.beginnerTopics = this.career.topics.filter((t: any) => t.level === "Iniciante")
-  //       this.intermediateTopics = this.career.topics.filter((t: any) => t.level === "Intermediário")
-  //       this.advancedTopics = this.career.topics.filter((t: any) => t.level === "Avançado")
-  //     }
-  //   }) 
-  //   this.currentList = this.beginnerTopics
-  // }
+  ngOnInit(): void {
+    this.activatedRoute.data.subscribe(({ career }) => {
+      this.career = career
+      if (Array.isArray(this.career.topics)) {
+        this.beginnerTopics = this.career.topics.filter((t: any) => t.level === "Iniciante")
+        this.intermediateTopics = this.career.topics.filter((t: any) => t.level === "Intermediário")
+        this.advancedTopics = this.career.topics.filter((t: any) => t.level === "Avançado")
+      }
+    }) 
+    this.currentList = this.beginnerTopics
+  }
 
   search() {
     this.words.push(this.input)

@@ -181,22 +181,21 @@ a {
     position: absolute;
     bottom: 0.4rem;
     right: 1.5rem;
+    max-width: 16rem;
 }
 
 .header__img {
     cursor: pointer;
     margin-left: 0.7rem;
-    /* position: absolute;
-    bottom: 0.6rem;
-    right: 1.5rem; */
 }
 
 .header__words {
     display: flex;
     gap: 0.5rem;
-    /* position: absolute;
-    bottom: 0.4rem;
-    left: 8rem; */
+    white-space: nowrap;
+    overflow: hidden;
+    direction: rtl;
+    text-align: left;
 }
 
 .word {

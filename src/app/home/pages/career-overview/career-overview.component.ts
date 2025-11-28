@@ -28,4 +28,9 @@ export class CareerOverviewComponent {
   goToComponent(career: Career) {    
     this.router.navigate([`/career/${career.id}`])
   }
+
+  scrollTo() {
+    const el = document.getElementById('fourth-div');
+    el?.scrollIntoView({ behavior: 'smooth' });
+  }
 }
