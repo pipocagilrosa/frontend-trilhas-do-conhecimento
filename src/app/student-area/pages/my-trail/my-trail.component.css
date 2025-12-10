@@ -155,9 +155,11 @@ a {
 }
 
 .header__filter {
-    position: relative;
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    align-items: flex-start;
 }
 
 .header__input {
@@ -178,24 +180,20 @@ a {
 .header__action {
     display: flex;
     align-items: flex-end;
-    position: absolute;
-    bottom: 0.4rem;
-    right: 1.5rem;
-    max-width: 16rem;
+    position: relative;
 }
 
 .header__img {
     cursor: pointer;
     margin-left: 0.7rem;
+    position: absolute;
+    right: 1.5rem;
+    bottom: 0.4rem;
 }
 
 .header__words {
     display: flex;
     gap: 0.5rem;
-    white-space: nowrap;
-    overflow: hidden;
-    direction: rtl;
-    text-align: left;
 }
 
 .word {

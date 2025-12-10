@@ -41,33 +41,37 @@ export class MyTrailComponent {
   }
 
   search() {
-    if(this.input !=  '') {
-      this.words.push(this.input)
-    }
-  
-    this.input = ''
-
-    const auth: any = sessionStorage.getItem('auth')
-    const sub: any = sessionStorage.getItem('sub')
-    let path = 'courses/filter'
-    const params: { [key: string]: any } = {
-      careerTrackId : this.career.id
-    }
-
-    this.words.forEach((value, index) => {
-      params[`keyword${index + 1}`] = value;
-    });
-
-    this.requestService.get<any>(true, path, auth, params).subscribe({
-      next: (topics) => {
-        this.currentList = topics
-        this.selectedLevel = 'Vazio' 
+    if (this.words.length < 3) {
+      if (this.input != '') {
+        this.words.push(this.input)
       }
-    })
+
+      this.input = ''
+
+      const auth: any = sessionStorage.getItem('auth')
+      const sub: any = sessionStorage.getItem('sub')
+      let path = 'courses/filter'
+      const params: { [key: string]: any } = {
+        careerTrackId: this.career.id
+      }
+
+      this.words.forEach((value, index) => {
+        params[`keyword${index + 1}`] = value;
+      });
+
+      this.requestService.get<any>(true, path, auth, params).subscribe({
+        next: (topics) => {
+          this.currentList = topics
+          this.selectedLevel = 'Vazio'
+        }
+      })
+    }
+
   }
 
   remove(word: string) {
     this.words = this.words.filter(w => w !== word);
+    this.search()
   }
 
   changeLevel(level: 'Iniciante' | 'Intermediário' | 'Avançado') {

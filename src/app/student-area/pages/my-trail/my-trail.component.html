@@ -12,17 +12,28 @@
             </h2>
         </div>
         <div class="header__filter">
-            <form action="">
-                <input type="text" placeholder="Pesquisa" [(ngModel)]="input"
-                name="search" class="header__input" (keyup.enter)="search()">
-            </form>
-            <div class="header__action">
-                <div class="header__words">
-                    <h3 *ngFor="let word of words; let i = index" class="word">
-                        {{ word }}
+            <div class="header__words">
+                <h3 *ngFor="let word of words; let i = index" class="word">
+                    {{ word }}
                     <span class="word close" (click)="remove(words[i])">X</span>
-                    </h3>
-                </div>
+                </h3>
+            </div>
+            <div class="header__action">
+                <form action="">
+                    <input type="text" placeholder="Pesquisa" [(ngModel)]="input" name="search" class="header__input"
+                        (keyup.enter)="search()">
+                </form>
+                <!-- <div class="header__action">
+                    <div class="header__words">
+                        <h3 *ngFor="let word of words; let i = index" class="word">
+                            {{ word }}
+                        <span class="word close" (click)="remove(words[i])">X</span>
+                        </h3>
+                    </div>
+                    <div class="header__img">
+                        <img src="lupa.png" alt="" class="img" (click)="search()">
+                    </div>
+                </div> -->
                 <div class="header__img">
                     <img src="lupa.png" alt="" class="img" (click)="search()">
                 </div>
@@ -32,19 +43,15 @@
 </div>
 <div class="container-bar">
     <div class="bar__content">
-        <h3 class="bar__level" 
-        (click)="changeLevel('Iniciante')"
-        [ngClass]="{ 'active': selectedLevel === 'Iniciante'}">
+        <h3 class="bar__level" (click)="changeLevel('Iniciante')"
+            [ngClass]="{ 'active': selectedLevel === 'Iniciante'}">
             Iniciante
         </h3>
-        <h3 class="bar__level" 
-        (click)="changeLevel('Intermediário')"
-        [ngClass]="{ 'active': selectedLevel === 'Intermediário'}">
+        <h3 class="bar__level" (click)="changeLevel('Intermediário')"
+            [ngClass]="{ 'active': selectedLevel === 'Intermediário'}">
             Intermediário
         </h3>
-        <h3 class="bar__level" 
-        (click)="changeLevel('Avançado')"
-        [ngClass]="{ 'active': selectedLevel === 'Avançado'}">
+        <h3 class="bar__level" (click)="changeLevel('Avançado')" [ngClass]="{ 'active': selectedLevel === 'Avançado'}">
             Avançado
         </h3>
     </div>
@@ -55,7 +62,7 @@
             {{ topic.topic }}
         </h3>
         <h4 class="main__description">
-            Nesta etapa você vai conhecer mais sobre as diferentes áreas de atuação de 
+            Nesta etapa você vai conhecer mais sobre as diferentes áreas de atuação de
             um profissional de {{ career.area }}.
         </h4>
         <div class="main__container-course" *ngFor="let course of currentList[i].courses">
@@ -79,10 +86,10 @@
             </div>
             <div class="course__content-3">
                 <p>Disponível em {{ course.language }}</p>
-                <img (click)="favoriteCourse(true, course.id, currentList[i].level)" 
-                *ngIf="course.isFavorite === false" class="content-3__img" src="heart.png" alt="favorite-icon">
-                <img (click)="favoriteCourse(false, course.id, currentList[i].level)"
-                *ngIf="course.isFavorite === true" class="content-3__img" src="heart-fill.png" alt="favorite-icon">
+                <img (click)="favoriteCourse(true, course.id, currentList[i].level)" *ngIf="course.isFavorite === false"
+                    class="content-3__img" src="heart.png" alt="favorite-icon">
+                <img (click)="favoriteCourse(false, course.id, currentList[i].level)" *ngIf="course.isFavorite === true"
+                    class="content-3__img" src="heart-fill.png" alt="favorite-icon">
             </div>
         </div>
     </div>
