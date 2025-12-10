@@ -26,9 +26,10 @@ export class RequestService {
     })
   }
  
-  get<T>(authorized: boolean, path: string, auth?: string): Observable<T> {
+  get<T>(authorized: boolean, path: string, auth?: string, params?: { [key: string]: any }): Observable<T> {
     return this.http.get<T>(`${this.url}${path}`, {
-      headers: authorized ? this.setAuthorization(auth) : this.httpHeaders
+      headers: authorized ? this.setAuthorization(auth) : this.httpHeaders,
+      params: params 
     })
   }
 
