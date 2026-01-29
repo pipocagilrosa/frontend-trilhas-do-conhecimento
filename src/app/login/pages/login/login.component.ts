@@ -14,6 +14,7 @@ import { SessionService } from '../../../shared/services/session.service';
 })
 export class LoginComponent {
 
+  
   hide = true
 
   register: Register
@@ -105,3 +106,4 @@ export class LoginComponent {
     this.router.navigate(['register'])
   }
 }
+
