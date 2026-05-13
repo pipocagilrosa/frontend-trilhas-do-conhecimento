@@ -17,23 +17,32 @@
                 </p>
                 <form action="" class="user-data" [formGroup]="loginData">
                     <label for="name" class="label">Email</label>
-                    <input class="input" type="text" formControlName="email" name="email" id="email"
+                    <input class="input" [class.input-error]="loginError" type="text" formControlName="email" name="email" id="email"
                     (ngModelChange)="inputTouched()" maxlength="40">
+                    <span class="error-message" *ngIf="loginData.get('email')?.invalid && loginData.get('email')?.dirty">
+  Email é obrigatório
+</span>
+                    
+                        <p *ngIf="loginError"  class="error-message">E-mail incorreto ou não cadastrado</p>
+                    
                     <label for="password" class="label">Senha</label>
                     <div class="password-container">
-                        <input class="input" [type]="hide ? 'password' : 'text'" formControlName="password" name="password"
+                        <input class="input" [class.input-error]="loginError" [type]="hide ? 'password' : 'text'" formControlName="password" name="password"
                             (ngModelChange)="inputTouched()" maxlength="30" autocomplete="password">
                         <button mat-icon-button matSuffix (click)="hide = !hide" type="button" class="icon-button">
                             <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
                         </button>
                     </div>
+                    <span class="error-message" *ngIf="loginData.get('password')?.invalid && loginData.get('password')?.dirty">
+  Senha é obrigatória
+</span>
+                    
+                    <span *ngIf="loginError"  class="error-message">Senha incorreta</span>
+                    
                     <button mat-raised-button class="mat-button" (click)="enter()" type="submit">
                         <p class="mat-button-content">Entrar</p>
                     </button>
                 </form>
-                <h4 class="error-message" *ngIf="loginError">
-                    Credenciais inválidas
-                </h4>
                 <p href="" class="text-font text-link text-register">
                     Ainda não tem uma conta? <span style="cursor: pointer;" (click)="scrollToRegister()">Crie aqui</span>
                 </p>

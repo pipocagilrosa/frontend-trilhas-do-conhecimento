@@ -52,6 +52,7 @@ export class LoginComponent {
 
   inputTouched() {
     this.setValidation()
+    this.loginError = false
   }
 
   setValidation() {
@@ -76,7 +77,7 @@ export class LoginComponent {
     this.loginData.get('email')?.markAsDirty()
     this.loginData.get('password')?.markAsDirty()
   }
-
+  
   enter() {
     this.setValidation()
     this.updateValidity()

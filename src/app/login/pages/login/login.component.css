@@ -147,7 +147,7 @@ label {
     border: solid 1.5px #51405F;
 }
 
-input.ng-invalid {
+input.ng-invalid, .input-error {
     border: solid 1.5px red !important;
 }
 
@@ -156,8 +156,10 @@ input.ng-invalid {
 }
 
 .error-message {
+    text-align: left;
+    font-size: 14px;
     color: red;
-    margin: 10px;
+    margin: 6px;    
 }
 
 .mat-button {
