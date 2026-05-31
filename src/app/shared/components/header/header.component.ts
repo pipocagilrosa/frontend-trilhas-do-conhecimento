@@ -15,7 +15,7 @@ import { Router, RouterModule } from '@angular/router';
 export class HeaderComponent implements OnInit {
 
   isAuthenticated = false
-
+  
   constructor(
     private sessionService: SessionService,
     private router: Router
@@ -44,4 +44,9 @@ export class HeaderComponent implements OnInit {
     this.router.navigate([''])
   }
   
+  logOut(){
+    this.sessionService.clearAuth()
+    this.isAuthenticated = false
+    this.goToHome()
+  }
 }
