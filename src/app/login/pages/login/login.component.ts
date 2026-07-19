@@ -1,11 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Register } from '../../../models/register.model';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { RequestService } from '../../../core/http/request.service';
 import { SharedService } from '../../../shared/services/shared.service';
 import { Router } from '@angular/router';
 import { SessionService } from '../../../shared/services/session.service';
-
+import { MatDialog} from '@angular/material/dialog';
+import { LoginErrorDialogComponent } from '../../../shared/components/dialogs/login-error-dialog/login-error-dialog.component';
 @Component({
   selector: 'app-login',
   standalone: false,
@@ -23,6 +24,7 @@ export class LoginComponent {
   
   loginError: boolean = false
 
+  readonly dialog = inject(MatDialog)
   constructor(
     private requests: RequestService,
     private fb: FormBuilder,
@@ -35,8 +37,8 @@ export class LoginComponent {
 
   ngOnInit(): void {
     this.createForm()
-    this.loginError = this.sessionService.isLoginError();
-    this.sessionService.clearLoginError(); 
+    // this.loginError = this.sessionService.isLoginError();
+    // this.sessionService.clearLoginError(); 
   }
 
   createForm() {
@@ -96,8 +98,10 @@ export class LoginComponent {
           this.router.navigate([''])
         },
         error: (err) => {
-          this.handleLoginError()
-          window.location.reload();
+          // this.handleLoginError()
+          this.loginError = true
+          // window.location.reload();
+          this.dialog.open(LoginErrorDialogComponent)
         }
       })
     } 
