@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { RequestService } from '../../../core/http/request.service';
 import { SessionService } from '../../../shared/services/session.service';
 import { DialogService } from '../../../shared/services/dialog.service';
+import { Course } from '../../../models/course.model';
 
 @Component({
   selector: 'app-career-detail',
@@ -33,12 +34,15 @@ export class CareerDetailComponent {
       this.career = career
     })
     this.hasAuth = this.sessionService.hasAuth()
-
+    const courseOrder = ['Iniciante', 'Intermediário', 'Avançado']
     this.subscribed = this.career!.subscribed
     if (this.hasAuth) {
       if (this.subscribed) {
         this.buttonTitle = 'Acesse sua trilha'
       }
+    }
+    if(this.career?.categories){
+     this.career.categories.sort((a, b) =>  courseOrder.indexOf(a.level as string) - courseOrder.indexOf(b.level as string))
     }
   }
 
